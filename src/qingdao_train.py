@@ -81,7 +81,7 @@ def main():
     va=subset(va,a.val_limit,a.seed+13)
     te=subset(te,a.test_limit,a.seed+17)
     dev=torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model=QingdaoLiteGD(data,a.hidden,a.metric_layers,a.metric_heads).to(dev)
+    model=QingdaoLiteGD(data,a.hidden,a.decoder_arch).to(dev)
 
     # Warm RF cache for the selected pilot/full split and report actual local sizes.
     tprep=time.perf_counter();sample_stats=[]
@@ -125,7 +125,7 @@ def main():
     elapsed=time.perf_counter()-start
     out={"model":"Lite-GD-Hier-Qingdao-local-exact","protocol":data.meta["protocol"],
       "seed":a.seed,"train_cases":len(tr),"validation_cases":len(va),"test_cases":len(te),
-      "hidden":a.hidden,"metric_layers":a.metric_layers,"metric_heads":a.metric_heads,
+      "hidden":a.hidden,"decoder_arch":a.decoder_arch,
       "best_epoch":best_epoch,"val_gap":best,"test":test,"history":history,
       "rf_cache_prepare_s":prep_s,"rf_stats_sample500":rfstat,"elapsed_s":elapsed,
       "params":sum(p.numel() for p in model.parameters())}
